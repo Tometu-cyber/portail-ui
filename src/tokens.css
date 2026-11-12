@@ -150,3 +150,64 @@
   --shadow-window: 0 22px 70px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
   color-scheme: dark;
 }
+
+/* Thème sombre du système tant que l'app n'a pas posé data-theme (data-theme="light" l'emporte) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* color */
+    --bg-primary: #000000;
+    --bg-secondary: #1c1c1e;
+    --bg-tertiary: #2c2c2e;
+    --bg-grouped: #000000;
+    --bg-grouped-secondary: #1c1c1e;
+    --bg-window: #323232;
+    --label: #ffffff;
+    --label-secondary: rgba(235, 235, 245, 0.6);
+    --label-tertiary: rgba(235, 235, 245, 0.3);
+    --label-quaternary: rgba(235, 235, 245, 0.16);
+    --separator: rgba(84, 84, 88, 0.65);
+    --separator-opaque: #38383a;
+    --fill-primary: rgba(120, 120, 128, 0.36);
+    --fill-secondary: rgba(120, 120, 128, 0.32);
+    --fill-tertiary: rgba(118, 118, 128, 0.24);
+    --gray-2: #636366;
+    --gray-3: #48484a;
+    --gray-4: #3a3a3c;
+    --gray-5: #2c2c2e;
+    --gray-6: #1c1c1e;
+    --glass-regular: rgba(44, 44, 48, 0.55);
+    --glass-clear: rgba(255, 255, 255, 0.08);
+    --glass-thick: rgba(30, 30, 32, 0.82);
+    --glass-highlight: rgba(255, 255, 255, 0.22);
+    --glass-stroke: rgba(255, 255, 255, 0.12);
+    --glass-dim: rgba(0, 0, 0, 0.48);
+    --tint: #0a84ff;
+    --tint-text: #409cff;
+    --tint-bg: #0a2445;
+    --success: #30d158;
+    --warning: #ff9f0a;
+    --danger: #ff453a;
+    --danger-text: #ff6961;
+    --finances: #30d158;
+    --finances-text: #30db5b;
+    --finances-bg: #0f2a16;
+    --sport: #ff375f;
+    --sport-text: #ff6482;
+    --sport-bg: #3a0f19;
+    --alternance: #5e5ce6;
+    --alternance-text: #7d7aff;
+    --alternance-bg: #1c1b42;
+    --alimentation: #ff9f0a;
+    --alimentation-text: #ffb340;
+    --alimentation-bg: #3a2406;
+    --notes: #ffd60a;
+    --notes-text: #ffd426;
+    --notes-bg: #332a04;
+    /* shadow */
+    --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --shadow-card: none;
+    --shadow-popover: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+    --shadow-window: 0 22px 70px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+    color-scheme: dark;
+  }
+}

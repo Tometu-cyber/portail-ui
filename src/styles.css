@@ -551,14 +551,26 @@ button.pt-row:focus-visible, a.pt-row:focus-visible { outline: 2px solid var(--a
 .pt-line-x span.is-first { transform: none; }
 .pt-line-x span.is-last { transform: translateX(-100%); }
 
-/* ——— Ajouts pour Pecunia (Next.js) ——— */
-/* Les composants de navigation s'affichent aussi en liens <a> (ou le Link de l'app, voir link.tsx) */
+/* ——— Liens (repris de l'artefact Portail) ———
+   Sans reset CSS (Tailwind…), un <a> garderait la couleur et le soulignement du navigateur. */
 a.pt-gbtn, a.pt-btn, a.pt-tab, a.pt-side-item, a.pt-row, a.pt-menu-item { text-decoration: none; }
+a.pt-gbtn { color: var(--label); }
+a.pt-gbtn.pt-gbtn-prominent { color: var(--on-app); }
 a.pt-btn { color: inherit; }
 a.pt-btn-filled { color: var(--on-app); }
 a.pt-btn-tinted, a.pt-btn-plain { color: var(--app-text); }
 a.pt-btn-gray { color: var(--label); }
-.pt-btn[aria-disabled="true"]:active { transform: none; }
+a.pt-tab { color: var(--label); }
+a.pt-side-item, a.pt-row { color: var(--label); }
+a.pt-menu-item { color: var(--label); }
+a.pt-menu-item.is-danger { color: var(--danger-text); }
+button.pt-row:focus-visible, a.pt-row:focus-visible { outline-color: var(--app, var(--tint)); }
+a.pt-row { cursor: pointer; }
+a.pt-row:hover { background: var(--fill-tertiary); }
+a.pt-row:active { background: var(--fill-secondary); }
+a.pt-row:focus-visible { outline: 2px solid var(--app, var(--tint)); outline-offset: -2px; }
+.pt-btn[aria-disabled="true"]:active, .pt-gbtn[aria-disabled="true"]:active { transform: none; }
+.pt-gbtn[aria-disabled="true"] { opacity: 0.4; cursor: default; }
 
 /* Pictogrammes lucide-react */
 .pt-icon { flex: none; }
@@ -802,3 +814,39 @@ a.pt-tile { text-decoration: none; color: inherit; }
   .pt-toast.is-in { animation: pt-fade 200ms ease both; }
   .pt-toast.is-out { animation: pt-fade 200ms ease reverse both; }
 }
+
+/* Champ date sur iPhone : sans l'apparence native, Safari colle la valeur en haut et la centre.
+   Valeur à gauche, centrée verticalement, et le champ ne déborde plus de son conteneur. */
+.pt-field-box input[type="date"], .pt-field-box input[type="time"],
+.pt-field-box input[type="datetime-local"], .pt-field-box input[type="month"] {
+  -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%;
+  height: auto; align-self: center; padding: 10px 0; line-height: 22px;
+}
+.pt-field-small .pt-field-box input[type="date"], .pt-field-small .pt-field-box input[type="time"],
+.pt-field-small .pt-field-box input[type="datetime-local"], .pt-field-small .pt-field-box input[type="month"] { padding: 5px 0; line-height: 16px; }
+.pt-field-box input[type="date"]::-webkit-date-and-time-value, .pt-field-box input[type="time"]::-webkit-date-and-time-value,
+.pt-field-box input[type="datetime-local"]::-webkit-date-and-time-value, .pt-field-box input[type="month"]::-webkit-date-and-time-value {
+  margin: 0; min-height: 1lh; text-align: left;
+}
+.pt-date-btn { min-width: 0; max-width: 100%; justify-content: flex-start; text-align: left; }
+.pt-date-btn .pt-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Docks de navigation, à poser dans le layout de l'app */
+.pt-tabbar-dock {
+  position: fixed; z-index: 40; left: var(--space-4); right: var(--space-4);
+  bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+}
+.pt-sidebar-dock { position: fixed; z-index: 30; left: 8px; top: 8px; bottom: 8px; display: flex; }
+.pt-sidebar-dock .pt-sidebar { height: 100%; }
+
+/* Liste libre (lignes qui ne sont pas des ListRow : glisser pour supprimer, formulaires…) :
+   séparateurs de 0,5 px qui commencent au niveau du texte, comme ListRow. */
+.pt-list-inset > li + li { position: relative; }
+.pt-list-inset > li + li::before {
+  content: ""; position: absolute; z-index: 1; top: 0; right: 0; left: var(--sep-inset, 58px);
+  border-top: 0.5px solid var(--separator); pointer-events: none;
+}
+
+/* Jauges : variantes d'état (objectif dépassé, quota presque atteint…) */
+.pt-tile-bar.is-warn > span { background: var(--warning); }
+.pt-tile-bar.is-over > span { background: var(--danger); }
