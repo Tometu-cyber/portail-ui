@@ -134,6 +134,7 @@ export function Menu({
     else if (e.key === "End") go(els.length - 1);
     else if (e.key === "Escape") {
       e.preventDefault();
+      e.stopPropagation(); // ne ferme pas la feuille ou la modale autour
       close(true);
     } else if (e.key === "Tab") close(false);
   };

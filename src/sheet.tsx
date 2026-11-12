@@ -95,9 +95,10 @@ export function Sheet({
         }
       }
     };
-    document.addEventListener("keydown", onKey, true);
+    // phase de bouillonnement : un Select ou un Menu ouvert dans la feuille arrête Échap et ne la ferme pas
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("keydown", onKey, true);
+      document.removeEventListener("keydown", onKey);
       lastFocus?.focus?.();
     };
   }, [open, noAutoFocus]);
