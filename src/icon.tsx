@@ -31,6 +31,7 @@ import {
   MapPin,
   Pencil,
   Plus,
+  RotateCw,
   Search,
   SlidersHorizontal,
   Trash2,
@@ -72,6 +73,7 @@ export type IconName =
   | "swap"
   | "pin"
   | "trend"
+  | "refresh"
   | AppId;
 
 /** Un pictogramme : son nom dans le design system, ou un composant lucide-react. */
@@ -107,6 +109,7 @@ export const ICONS: Record<IconName, LucideIcon> = {
   swap: ArrowLeftRight,
   pin: MapPin,
   trend: TrendingUp,
+  refresh: RotateCw,
   finances: Wallet,
   sport: Dumbbell,
   alternance: BriefcaseBusiness,
