@@ -1,4 +1,5 @@
 // Point d'entrée de @portail/ui
+export * from "./alert-dialog.js";
 export * from "./app-header.js";
 export * from "./app-icon.js";
 export * from "./app-tile.js";
@@ -14,6 +15,7 @@ export * from "./link.js";
 export * from "./list.js";
 export * from "./menu.js";
 export * from "./overlay.js";
+export * from "./pill.js";
 export * from "./progress-ring.js";
 export * from "./segmented-control.js";
 export * from "./select.js";

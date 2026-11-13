@@ -8,7 +8,7 @@
 import { clsx } from "clsx";
 import { Check, ChevronsUpDown, Ellipsis } from "lucide-react";
 import type { IconSource } from "./icon.js";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref } from "react";
 import { AppIcon } from "./app-icon.js";
 import { appClass, Glyph, type AppId } from "./ds.js";
 import { linkTag, type LinkComponent } from "./link.js";
@@ -20,6 +20,8 @@ export type MenuItem =
       icon?: IconSource;
       app?: AppId;
       hint?: string;
+      /** Élément en fin de ligne (pastille de couleur, point de statut…) */
+      trailing?: ReactNode;
       shortcut?: string;
       destructive?: boolean;
       disabled?: boolean;
@@ -30,6 +32,16 @@ export type MenuItem =
   | { section: string };
 
 type ActionItem = Extract<MenuItem, { id: string }>;
+
+/** Props à étaler sur un déclencheur personnalisé (voir `trigger`). */
+export interface MenuTriggerProps {
+  ref: Ref<HTMLButtonElement>;
+  "aria-haspopup": "menu";
+  "aria-expanded": boolean;
+  "aria-controls": string;
+  onClick: () => void;
+  onKeyDown: (e: KeyboardEvent) => void;
+}
 
 export interface MenuProps {
   items: MenuItem[];
@@ -52,6 +64,11 @@ export interface MenuProps {
   className?: string;
   /** Composant de lien des items avec `href` (sinon celui de setLinkComponent) */
   linkAs?: LinkComponent;
+  /**
+   * Déclencheur personnalisé (pastille, bouton rond…) à la place du bouton du Menu :
+   * `trigger={(p) => <button type="button" className="…" {...p}>…</button>}`.
+   */
+  trigger?: (props: MenuTriggerProps) => ReactNode;
 }
 
 const isAction = (it: MenuItem): it is ActionItem => "id" in it;
@@ -73,6 +90,7 @@ export function Menu({
   defaultOpen = false,
   className,
   linkAs,
+  trigger: customTrigger,
 }: MenuProps) {
   const LinkTag = linkTag(linkAs);
   const selecting = value !== undefined || defaultValue !== undefined;
@@ -103,6 +121,32 @@ export function Menu({
     onSelect?.(it.id);
     close(!it.href);
   };
+
+  // Pas la place en dessous (bas de l'écran ou de la zone qui défile) : la liste s'ouvre au-dessus
+  const [up, setUp] = useState(false);
+  useLayoutEffect(() => {
+    if (!open) {
+      setUp(false);
+      return;
+    }
+    const list = listRef.current;
+    const root = rootRef.current;
+    if (!list || !root) return;
+    let bottom = window.innerHeight;
+    let top = 0;
+    for (let el = root.parentElement; el; el = el.parentElement) {
+      const o = getComputedStyle(el).overflowY;
+      if (o === "auto" || o === "scroll" || o === "hidden") {
+        const r = el.getBoundingClientRect();
+        bottom = Math.min(bottom, r.bottom);
+        top = Math.max(top, r.top);
+        break;
+      }
+    }
+    const r = list.getBoundingClientRect();
+    const btn = root.getBoundingClientRect();
+    setUp(r.bottom > bottom - 8 && btn.top - top > r.height + 8);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -152,7 +196,17 @@ export function Menu({
 
   const triggerLabel = selecting ? (currentItem?.label ?? placeholder ?? "Choisir") : label;
   const triggerIcon = currentItem?.icon ?? icon;
-  const trigger = iconOnly ? (
+  const triggerProps: MenuTriggerProps = {
+    ref: btnRef,
+    "aria-haspopup": "menu",
+    "aria-expanded": open,
+    "aria-controls": uid,
+    onClick: toggle,
+    onKeyDown: onBtnKey,
+  };
+  const trigger = customTrigger ? (
+    customTrigger(triggerProps)
+  ) : iconOnly ? (
     <button
       ref={btnRef}
       type="button"
@@ -192,7 +246,7 @@ export function Menu({
           ref={listRef}
           role="menu"
           aria-label={label ?? triggerLabel}
-          className={clsx("pt-menu pt-glass-thick", small && "pt-menu-small", align === "end" && "pt-menu-end")}
+          className={clsx("pt-menu pt-glass-thick", small && "pt-menu-small", align === "end" && "pt-menu-end", up && "pt-menu-up")}
           onKeyDown={onListKey}
         >
           {items.map((it, i) => {
@@ -220,6 +274,7 @@ export function Menu({
                 ) : it.icon ? (
                   <Glyph icon={it.icon} size={small ? 15 : 20} strokeWidth={2} />
                 ) : null}
+                {it.trailing}
                 {it.shortcut && <kbd className="pt-menu-kbd">{it.shortcut}</kbd>}
               </>
             );

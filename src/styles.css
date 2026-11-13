@@ -323,6 +323,9 @@ button.pt-row:focus-visible, a.pt-row:focus-visible { outline: 2px solid var(--a
   transform-origin: top left; animation: pt-menu-in 180ms cubic-bezier(.2,.9,.3,1.2);
 }
 .pt-menu-end { left: auto; right: 0; transform-origin: top right; }
+/* Pas la place en dessous : la liste s'ouvre au-dessus du déclencheur */
+.pt-menu.pt-menu-up { top: auto; bottom: calc(100% + 6px); transform-origin: bottom left; }
+.pt-menu.pt-menu-end.pt-menu-up { transform-origin: bottom right; }
 @keyframes pt-menu-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .pt-menu { animation: none; } }
 .pt-menu-item {
@@ -685,6 +688,9 @@ a.pt-tile { text-decoration: none; color: inherit; }
 /* Spinner */
 .pt-spinner { flex: none; animation: pt-spin 1s linear infinite; }
 @keyframes pt-spin { to { transform: rotate(360deg); } }
+/* Pictogramme qui tourne pendant une action (GlassButton busy) */
+.pt-icon-spin { animation: pt-spin 800ms linear infinite; }
+@media (prefers-reduced-motion: reduce) { .pt-icon-spin { animation-duration: 2400ms; } }
 
 /* Select : déclencheur à l'apparence d'un TextField, liste dans le menu en verre épais
    (repris de l'artefact). Pleine largeur ; une classe de l'app peut la changer. */
@@ -850,3 +856,85 @@ a.pt-tile { text-decoration: none; color: inherit; }
 /* Jauges : variantes d'état (objectif dépassé, quota presque atteint…) */
 .pt-tile-bar.is-warn > span { background: var(--warning); }
 .pt-tile-bar.is-over > span { background: var(--danger); }
+
+/* Pill : pastille capsule de filtre ou de choix (point de couleur, badge facultatifs) */
+.pt-pill {
+  position: relative; flex: none;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  height: 40px; padding: 0 var(--space-4); border-radius: var(--radius-full);
+  font: 500 15px/20px var(--font-sans); letter-spacing: -0.23px;
+  color: var(--label); cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, transform 120ms ease;
+}
+/* zone tactile agrandie à 44 px */
+.pt-pill::after { content: ""; position: absolute; left: 0; right: 0; top: -2px; bottom: -2px; }
+.pt-pill:active { transform: scale(0.96); }
+.pt-pill[aria-pressed="true"], .pt-pill[aria-checked="true"] {
+  background: var(--label); color: var(--bg-primary); border-color: transparent; font-weight: 600;
+}
+.pt-pill:focus-visible { outline: 2px solid var(--app, var(--tint)); outline-offset: 2px; }
+.pt-pill-solid { border: 0; background: var(--bg-grouped-secondary); box-shadow: var(--shadow-card); }
+.pt-pill-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.pt-pill-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-full);
+  background: var(--label); color: var(--bg-primary);
+  font-size: 12px; line-height: 16px; font-weight: 600; font-variant-numeric: tabular-nums;
+  animation: pt-pill-pop 200ms ease;
+}
+@keyframes pt-pill-pop { from { transform: scale(1.15); } to { transform: scale(1); } }
+.pt-pill[aria-pressed="true"] .pt-pill-badge, .pt-pill[aria-checked="true"] .pt-pill-badge { background: var(--bg-primary); color: var(--label); }
+.pt-pill-small { height: var(--control-mac); padding: 0 var(--space-3); gap: 6px; font-size: 13px; line-height: 16px; letter-spacing: -0.08px; }
+.pt-pill-small::after { top: 0; bottom: 0; }
+.pt-pill-small .pt-pill-dot { width: 8px; height: 8px; }
+.pt-pill-small .pt-pill-badge { min-width: 16px; height: 16px; padding: 0 5px; font-size: 11px; line-height: 14px; }
+@media (hover: hover) {
+  .pt-pill:not([aria-pressed="true"]):not([aria-checked="true"]):hover {
+    background-image: linear-gradient(var(--fill-tertiary), var(--fill-tertiary));
+  }
+}
+@media (prefers-reduced-motion: reduce) { .pt-pill, .pt-pill-badge { transition: none; animation: none; } }
+
+/* AlertDialog : alerte centrée (confirmation), au-dessus de tout */
+.pt-alert-layer { z-index: 110; align-items: center; justify-content: center; padding: var(--space-4); }
+.pt-alert {
+  position: relative; width: 100%; max-width: 320px;
+  padding: var(--space-5) var(--space-4) var(--space-4); border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-popover); text-align: center;
+  animation: pt-alert-in 200ms cubic-bezier(.2, .9, .3, 1.15);
+}
+@keyframes pt-alert-in { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+.pt-alert-title { margin: 0; font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.43px; }
+.pt-alert-msg { margin: 6px 0 var(--space-4); font-size: 15px; line-height: 20px; letter-spacing: -0.23px; }
+.pt-alert-msg p { margin: 0; }
+.pt-alert-actions { display: flex; gap: var(--space-2); }
+.pt-btn.pt-alert-confirm.is-danger { color: var(--danger-text); font-weight: 600; }
+.pt-alert-layer.is-mac .pt-alert { max-width: 380px; padding: var(--space-5); border-radius: var(--radius-lg); text-align: left; }
+.is-mac .pt-alert-title { font-size: 15px; line-height: 20px; font-weight: 700; letter-spacing: -0.23px; }
+.is-mac .pt-alert-msg { font-size: 13px; line-height: 16px; letter-spacing: -0.08px; color: var(--label-secondary); }
+.is-mac .pt-alert-actions { justify-content: flex-end; }
+@media (prefers-reduced-motion: reduce) { .pt-alert { animation: none; } }
+
+/* Toast en verre (« Annuler » après une action) : pleine largeur sur mobile, bouton plein */
+.pt-toast.pt-toast-glass {
+  width: 100%; min-height: 56px; gap: var(--space-3);
+  padding: 6px 6px 6px var(--space-3); background: var(--glass-thick);
+  box-shadow: var(--shadow-glass), inset 0 1px 0 var(--glass-highlight);
+}
+.pt-toast-glass .pt-toast-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--label); }
+.pt-toast-button { flex: none; }
+.pt-toast-countdown { position: relative; flex: none; display: flex; width: 24px; height: 24px; color: var(--label); }
+.pt-toast-countdown svg { transform: rotate(-90deg); }
+.pt-toast-countdown circle { fill: none; stroke-width: 2.5; }
+.pt-toast-countdown-track { stroke: var(--fill-secondary); }
+.pt-toast-countdown-ring { stroke: currentColor; stroke-linecap: round; stroke-dasharray: 100; animation: pt-countdown linear forwards; }
+.pt-toast-countdown.is-paused .pt-toast-countdown-ring { animation-play-state: paused; }
+@keyframes pt-countdown { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 100; } }
+.pt-toast-countdown-n {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 11px; line-height: 13px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+/* Ordinateur : compact, centré, échelle macOS */
+.pt-toast-glass.pt-toast-small { width: auto; min-width: 320px; max-width: 420px; min-height: 44px; }
+.pt-toast-small .pt-toast-text { font-size: 13px; line-height: 16px; letter-spacing: -0.08px; }
+.pt-toast-small .pt-toast-countdown, .pt-toast-small .pt-toast-countdown svg { width: 20px; height: 20px; }
