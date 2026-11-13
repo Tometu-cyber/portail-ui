@@ -90,10 +90,12 @@ de l'artefact) ou un composant lucide (`icon={Plus}`) pour un pictogramme hors l
 | --- | --- |
 | `app-header` | `AppHeader` |
 | `app-icon`, `app-tile` | `AppIcon`, `AppTile` |
-| `button`, `glass-button` | `Button`, `GlassButton` |
+| `button`, `glass-button` | `Button`, `GlassButton` (`busy` : pictogramme qui tourne) |
+| `pill` | `Pill` : pastille de filtre ou de choix (point de couleur, badge, bouton bascule ou radio) |
 | `card`, `list` | `Card`, `List`, `ListRow` |
 | `text-field`, `select`, `toggle`, `segmented-control`, `date-picker` | champs et contrôles, `Calendar` |
-| `menu`, `sheet`, `overlay`, `toast` | `Menu`, `Sheet`, `Modal`, `Toast`, `ToastRegion` |
+| `menu`, `sheet`, `overlay`, `alert-dialog` | `Menu` (déclencheur personnalisé avec `trigger`), `Sheet`, `Modal`, `AlertDialog` |
+| `toast` | `Toast` (`solid`, ou `glass` avec bouton plein et anneau `countdown`), `ToastRegion` |
 | `swipe-actions`, `spinner` | `SwipeActions` (action révélée au glissé), `Spinner` |
 | `tab-bar`, `sidebar` | `TabBar`, `Sidebar` |
 | `bar-chart`, `line-chart`, `progress-ring` | graphiques |
